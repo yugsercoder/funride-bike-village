@@ -141,7 +141,7 @@ const FIN_EVERY = 3.4;
 let finT = 1.5;
 // cross FINISH, leave the road at once through the Entrance, then ride up beside the Bike Rack to a free slot
 function finRoute(slot, x0){
-  return mkPath([[x0 || 110, 963], [800, 963], [830, 958], [950, 940], [990, 914], [1008, 880], [1000, 850], [1000, 795], [945, 795], [945, slot[1]], slot]);
+  return mkPath([[x0 || 110, 963], [800, 963], [830, 958], [950, 940], [990, 914], [1008, 880], [945, 880], [945, slot[1]], slot]);
 }
 function sendFinisher(x0, delay){
   const c = riders.find(r => r.userData.state === 'idle');
@@ -154,8 +154,8 @@ function sendFinisher(x0, delay){
   return c;
 }
 // people on foot: finishers leave their bike at the rack and walk the village (route A east blocks, route B west blocks), out by the Exit
-const TAIL_A = [[796,443],[796,742],[858,742],[858,830],[645,830],[645,870],[622,884],[608,905],[600,965]];
-const TAIL_B = [[688,443],[688,587],[572,587],[572,812],[590,830],[645,830],[645,870],[622,884],[608,905],[600,965]];
+const TAIL_A = [[796,443],[796,765],[858,765],[858,830],[645,830],[645,870],[622,884],[608,905],[600,965]];
+const TAIL_B = [[688,443],[688,587],[572,587],[572,765],[858,765],[858,830],[645,830],[645,870],[622,884],[608,905],[600,965]];
 const finWalkers = [];
 for (let i = 0; i < 14; i++){ const p = makePerson(); p.visible = false; p.userData.busy = false; scene.add(p); finWalkers.push(p); }
 function walkIn(slot){
@@ -170,7 +170,7 @@ function walkIn(slot){
 const anyRider = (...st) => riders.some(c => st.includes(c.userData.state));
 const MORNING = [
   {t:'Arrive at the Entrance', d:'Morning call time. Riders walk in from Independence Road through the main Entrance at the southeast corner and follow the red lane north along the operations column. Sponsor and merchant booths are still closed.',
-   pts:[[1075,915],[1022,890],[1008,880],[1000,850],[1000,795],[945,795]], look:null},
+   pts:[[1075,915],[1022,890],[1008,880],[945,880],[945,795]], look:null},
   {t:'Step 1 · Registration', d:'First stop: Registration. Present your QR code or ID at either of the two Registration desks (10 × 10 ft each) and get your race bib.',
    pts:[[945,795],[945,589]], look:[890,589]},
   {t:'Step 2 · Kit Claiming', d:'Next, step back down to Kit Claiming (10 × 30 ft) and claim your race kit: jersey, bib number and freebies.',
@@ -221,29 +221,29 @@ const ATOUR = [
      [780, 660, 540].forEach(x0 => { const c = sendFinisher(x0, 0); if (c) c.userData.v = 6.5; });
    }},
   {t:'Walk your bike to the Bike Rack', d:'Just past the arch you get off and walk your bike, like everyone ahead of you: in through the Entrance, up the east red lane to the Bike Rack, and rack it. Independence Road stays clear except for the BYD Test Drive Lane.',
-   pts:[[855,954],[950,940],[990,914],[1008,880],[1000,850],[1000,795],[945,795],[945,MY_SLOT[1]]], speed:1.5, look:MY_SLOT, pause:3.5, you:'walkbike'},
-  {t:'Bikes and Coffee', d:'North along the rack to Bikes and Coffee in the northeast corner. Grab a coffee after the ride.',
-   pts:[[945,MY_SLOT[1]],[945,443],[975,443]], look:[1002,421]},
+   pts:[[855,954],[950,940],[990,914],[1008,880],[945,880],[945,MY_SLOT[1]]], speed:1.5, look:MY_SLOT, pause:3.5, you:'walkbike'},
+  {t:'Smoke10', d:'North along the rack to Smoke10 in the northeast corner, right above the Bike Rack.',
+   pts:[[945,MY_SLOT[1]],[945,443],[980,443]], look:[1019,421]},
   {t:'Photowalls: 21 KM, 10 KM, 5 KM', d:'Along the top lane are the three photowalls, one for each distance. Find yours and take the finisher photo.',
-   pts:[[975,443],[945,443],[760,443]], look:[790,405]},
+   pts:[[980,443],[945,443],[760,443]], look:[790,405]},
   {t:'Neutra K and Wert PH', d:'Into the north sponsor blocks. Facing the fronts of Wert PH, with Neutra K behind it in the northeast block.',
-   pts:[[760,443],[796,443],[796,587],[832,587]], look:[832,524]},
-  {t:'Oxecure and Dr. O', d:'Oxecure and Dr. O share one 15 × 10 ft tent, with the Dr. O photo wall beside it.',
-   pts:[[832,587],[730,587]], look:[728,523]},
+   pts:[[760,443],[796,443],[796,587],[834,587]], look:[834,532]},
+  {t:'Dr. O and Oxecure', d:'Dr. O (left) and Oxecure (right) share one 15 × 10 ft tent, with the Dr. O photo wall beside it.',
+   pts:[[834,587],[730,587]], look:[728,523]},
   {t:'DOT Booth', d:'The Department of Tourism booth (10 × 20 ft) with its photo wall, in the northwest block.',
    pts:[[730,587],[618,587]], look:[618,528]},
   {t:'BDO and Specialign', d:'Round to the front of the south sponsor block: the BDO and Specialign branded tents, each with a photo wall.',
    pts:[[618,587],[688,587],[688,682],[735,682]], look:[735,640]},
-  {t:'Fitbar, Cargo Boss and Espace Wellness', d:'Down the east lane of the south blocks: Fitbar, Cargo Boss and the Espace Wellness stall.',
-   pts:[[735,682],[796,682],[796,742],[838,742]], look:[838,700]},
-  {t:'Popcycle, Gatorade and Pepsi', d:'Popcycle, and Gatorade and Pepsi sharing one tent. Cold drinks after the ride.',
-   pts:[[838,742],[796,742],[796,765],[745,765]], look:[745,718]},
-  {t:'BYD Showroom', d:'The BYD Showroom: a 10 × 15 m truss tent with the Shark 6 on a turf deck.',
-   pts:[[745,765],[700,765]], look:[630,720]},
+  {t:'Fitbar, Cargo Boss, Gatorade / Pepsi & Espace Wellness', d:'Down the east sponsor column: Fitbar and Cargo Boss above the cross-aisle, then Gatorade / Pepsi and Espace Wellness below.',
+   pts:[[735,682],[796,682],[796,765],[834,765]], look:[834,720]},
+  {t:'Bikes and Coffee & Popcycle', d:'Back into the south-center block: Bikes and Coffee beside Popcycle for coffee and cold treats after the ride.',
+   pts:[[834,765],[742,765]], look:[742,722]},
+  {t:'AC Health / AC Mobility & BYD Showroom', d:'The southwest block holds AC Health / AC Mobility above the 10 × 9 m BYD Showroom truss tent with the Shark 6 on turf.',
+   pts:[[742,765],[688,765]], look:[630,685]},
   {t:'Merchants', d:'Through the two rows of merchant booths: food, drinks and bike gear.',
-   pts:[[700,765],[796,765],[796,742],[858,742],[858,830],[650,830]], look:[640,795]},
+   pts:[[688,765],[858,765],[858,830],[650,830]], look:[661,794]},
   {t:'Main Stage', d:'End at the Main Stage on the west side of the village for the awards and the show. Enjoy the Bike Village!',
-   pts:[[650,830],[590,830],[572,812],[572,600]], look:[497,580], pause:8}
+   pts:[[650,830],[858,830],[858,765],[572,765],[572,580]], look:[497,568], pause:8}
 ];
 ATOUR.forEach(s => s.path = mkPath(s.pts));
 ATOUR.reset = resetAfter;

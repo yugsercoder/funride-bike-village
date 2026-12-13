@@ -230,25 +230,25 @@ const BRANDS = {
     plinthArt:(g, W, H) => { g.fillStyle = '#141416'; g.fillRect(0, 0, W, H); g.fillStyle = '#ffffff'; g.font = `700 ${H * .62}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; if (g.letterSpacing !== undefined) g.letterSpacing = `${H * .25}px`; g.fillText('SKIN LAB', W / 2, H * .54); },
     roof:(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); logo(g, 'frph', W / 2, H * .66, W * .3, H * .48); },
     valance:(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
-      logo(g, 'oxecure', W * .25, H / 2, W * .36, H * .62); logo(g, 'dro', W * .75, H / 2, W * .36, H * .74);
+      logo(g, 'dro', W * .25, H / 2, W * .36, H * .74); logo(g, 'oxecure', W * .75, H / 2, W * .36, H * .62);
       g.fillStyle = '#16183f'; g.fillRect(W / 2 - 1, H * .15, 2, H * .7); },
-    backL:(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+    backL:(g, W, H) => { g.fillStyle = lin(g, 0, 0, W, 0, [[0, '#eceef1'], [1, '#ffffff']]); g.fillRect(0, 0, W, H);
+      band(g, '#26272c', [W * .42, 0, W * .18, H * .35, 0, H * .52, 0, H * .64, W * .24, H * .45, W * .58, 0]);
+      band(g, '#9a9da5', [W * .2, H, W * .1, H * .86, 0, H * .8, 0, H * .9, W * .05, H * .95, W * .1, H]);
+      logo(g, 'dro', W * .54, H * .34, W * .56, H * .4); },
+    backR:(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
       band(g, '#22b24c', [0, H * .4, W * .3, H * .75, W * .62, H, W * .45, H, W * .2, H * .82, 0, H * .62]);
       band(g, '#22b24c', [W * .62, 0, W * .85, H * .22, W, H * .26, W, H * .36, W * .82, H * .3, W * .5, 0]);
       logo(g, 'oxecure', W * .52, H * .34, W * .76, H * .2); },
-    backR:(g, W, H) => { g.fillStyle = lin(g, 0, 0, W, 0, [[0, '#ffffff'], [1, '#eceef1']]); g.fillRect(0, 0, W, H);
-      band(g, '#26272c', [W * .58, 0, W * .82, H * .35, W, H * .52, W, H * .64, W * .76, H * .45, W * .42, 0]);
-      band(g, '#9a9da5', [W * .8, H, W * .9, H * .86, W, H * .8, W, H * .9, W * .95, H * .95, W * .9, H]);
-      logo(g, 'dro', W * .46, H * .34, W * .56, H * .4); },
-    tables:[(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); logo(g, 'oxecure', W / 2, H * .45, W * .8, H * .34); },
-            (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); logo(g, 'dro', W / 2, H * .45, W * .5, H * .62); }],
+    tables:[(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); logo(g, 'dro', W / 2, H * .45, W * .5, H * .62); },
+            (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); logo(g, 'oxecure', W / 2, H * .45, W * .8, H * .34); }],
     wall:(g, W, H) => { g.fillStyle = lin(g, 0, 0, W, H, [[0, '#f4f5f7'], [1, '#d9dce2']]); g.fillRect(0, 0, W, H);
       band(g, '#26272c', [0, 0, W * .25, H * .15, W * .5, H * .3, W * .3, H * .32, W * .1, H * .2, 0, H * .12]);
       band(g, '#7b7e86', [W, H * .62, W * .7, H * .75, W * .45, H, W * .62, H, W * .82, H * .84, W, H * .74]);
       logo(g, 'dro', W / 2, H * .28, W * .72, H * .3);
       [[.38, .7, .2], [.66, .62, .14]].forEach(([x, y, r]) => { g.fillStyle = 'rgba(255,255,255,.7)'; g.strokeStyle = '#b8bcc6'; g.lineWidth = W * .012; g.beginPath(); g.arc(W * x, H * y, W * r, 0, Math.PI * 2); g.fill(); g.stroke(); }); },
-    flags:[(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#22b24c'; g.fillRect(W * .82, 0, W * .18, H); vlogo(g, 'oxecure', W * .45, H * .38, W * .62, H * .66); },
-           (g, W, H) => { g.fillStyle = '#141416'; g.fillRect(0, 0, W, H); vlogo(g, 'droW', W * .48, H * .36, W * .72, H * .5); }],
+    flags:[(g, W, H) => { g.fillStyle = '#141416'; g.fillRect(0, 0, W, H); vlogo(g, 'droW', W * .48, H * .36, W * .72, H * .5); },
+           (g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#22b24c'; g.fillRect(W * .82, 0, W * .18, H); vlogo(g, 'oxecure', W * .45, H * .38, W * .62, H * .66); }],
     screen:(g, W, H) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); logo(g, 'dro', W / 2, H / 2, W * .5, H * .8); }
   }
 };
@@ -405,10 +405,10 @@ function brandBooth(it){
     m.position.set(0, bh / 2, bz); g.add(m);
   }
   // monitor on the backdrop (c/o client)
-  const monX = B.split ? hw * .62 : B.size === 'm' ? hw * .64 : .72;
+  const monX = B.split ? -hw * .62 : B.size === 'm' ? hw * .64 : .72;
   const mon = new THREE.Mesh(new THREE.BoxGeometry(1.0, .6, .06), [solid('#111'), solid('#111'), solid('#111'), solid('#111'),
     new THREE.MeshStandardMaterial({map:artTex(.94, .54, B.screen), emissive:col('#ffffff'), emissiveIntensity:.25, emissiveMap:null, roughness:.3}), solid('#111')]);
-  mon.position.set(monX, 1.72, bz + .07); g.add(B.split ? toMate(mon) : mon);
+  mon.position.set(monX, 1.72, bz + .07); g.add(mon);
 
   // furniture: main table(s) 4 x 2 x 3 ft, cocktail table, covered chairs, plants
   const table = (x, art, r) => {

@@ -8,16 +8,16 @@ The village sits on the lawn between **Roxas Boulevard** (north) and **Independe
 
 ## Guided tour (in rider order)
 
-1. **Entrance & BYD Test Drive** (Independence Road). Guests walk in through the Entrance at the southeast corner. BYD Test Drive Registration is right outside the gate. The BYD Garage and BYD Test Drive sit along Independence Road toward South Drive.
+1. **Entrance & BYD Test Drive** (Independence Road). Guests walk in through the Entrance at the southeast corner. BYD Test Drive Registration and the Advanced Command Post PNP sit just outside the gate. The BYD Garage and BYD Test Drive sit along Independence Road toward South Drive.
 2. **Operations column.** Right inside the gate, a single column holds the services: EMS, Command, Info / Lost & Found, Kit Claiming, two Registration desks and the Baggage Area. A barricade runs along its west side, with a ~3 m opening between the two Registration desks: that is the Registration entrance, and a red flow lane runs through it.
 3. **Bike Rack.** The long bike rack runs along the east fence. Park here before you explore the booths.
-4. **Bikes and Coffee & Photowall.** Bikes and Coffee is in the northeast corner. Along the top of the queue lanes are the three photowalls: 21 KM, 10 KM and 5 KM.
-5. **Sponsor blocks, north.** The red rider-flow lanes split the floor into blocks. The north blocks hold the DOT Booth, Dr. O, Oxecure, Neutra K and Wert PH.
-6. **Sponsor blocks, south.** BDO, Specialign, Fitbar, Cargo Boss, Popcycle, Gatorade, Pepsi and Espace Wellness.
-7. **BYD Showroom.** The southwest block holds the BYD Showroom, a 10 × 15 m truss tent.
+4. **Smoke10 & Photowall.** Smoke10 sits in the northeast corner above the Bike Rack. Along the top of the queue lanes are the three photowalls (21 KM, 10 KM and 5 KM) plus the event signage north of DOT.
+5. **Sponsor blocks, north.** The red rider-flow lanes split the floor into blocks. The north blocks hold the DOT Booth, Dr. O (left) and Oxecure (right) sharing one tent, plus Neutra K and Wert PH.
+6. **Sponsor blocks, south.** BDO, Specialign, Bikes and Coffee beside Popcycle, and along the east column Fitbar, Cargo Boss, Gatorade / Pepsi and Espace Wellness.
+7. **AC Health / AC Mobility & BYD Showroom.** The southwest block is split into two pavilions: AC Health / AC Mobility (10 × 6 m) in the north half and the BYD Showroom truss tent (10 × 9 m) in the south half.
 8. **Merchants.** Two rows of merchant booths near the exit: Sugar High and Swiss Proli & Take Out, plus 8 open merchant slots.
-9. **Stage & Tech.** The stage faces the floor from the west, with Tech to its north. Myriad and ARF sit beside the stage, and Smoke10 is just above Tech.
-10. **Tents along the west fence.** Three tents line the west fence: BYD, DOT, and Artists & Other Sponsors. VIP Portalets stand just outside the fence.
+9. **Stage & Tech.** The stage faces the floor from the west, with Tech and Myriad to its north, and BYD Seal 5, BYD Stage Display (TBA), and ARF lined up to its south.
+10. **Tents along the west fence.** Three tents line the west fence: BYD, DOT, and Artists & Other Sponsors, with generator and service trucks staged behind them. VIP Portalets stand just outside the fence.
 11. **Artists Entrance.** Artists step off Independence Road onto the lawn and go through their own entrance (set back inside, not on the road), and follow a path north to the artists tent.
 12. **Standby per Wave.** Riders gather here by wave after Registration, Kit Claiming, Baggage and the Bike Check Station (southeast corner). When a wave is called, it rides north along Exit to Start, straight up the green Ramp and off its north end onto the KM 0 plaza, then out onto Roxas Boulevard.
 13. **Common Portalets & restricted area.** Two Common Portalets sit side by side at the south edge of the KM 0 plaza. The black circle is a restricted area with no setup.
@@ -33,6 +33,7 @@ Newest first. Add a line here whenever the layout, the 3D sim or the PDF changes
 
 | Date | Change |
 |---|---|
+| 2026-12-13 | **Updated village layout matched to revised satellite site map.** Southwest block split back into **AC Health / AC Mobility** (10 × 6 m pavilion, north) and **BYD Showroom** (10 × 9 m truss tent + arch, south). **Dr. O** (left) and **Oxecure** (right) swapped in their shared 15 × 10 ft tent. **Smoke10** moved to the northeast corner above the Bike Rack; **Bikes and Coffee** moved to the south-center block beside **Popcycle**; **Gatorade / Pepsi** moved to the southeast sponsor column below Cargo Boss and above Espace Wellness. West stage column updated: **Myriad** moved north of Tech; **BYD Seal 5**, a second display booth (**BYD Stage Display TBA**) and **ARF** lined up upright south of the Main Stage. Added **Advanced Command Post PNP** outside the southeast fence, **Event Signage (TBA)** north of DOT Booth, angled **Satellite Stage** (28° CCW) on KM 0 plaza, and 5 staged trucks (4 generator trucks + 1 white service truck). Red flow lanes, walkthroughs (Morning and After the race), 2D Layout Plan PDF/PNG, and docs updated to match. |
 | 2026-11-24 | **3D file split into smaller files (no layout change).** `FunRide Bike Village.html` is now just the page markup (about 90 lines, was 2,600 lines / 500 KB). The styles are in `village/style.css`, the sponsor logos in `village/logos.js`, and the code in `village/js/`: `data.js` (booth list, legend, tour stops — edit booths here), `scene.js`, `booths.js`, `brands.js`, `byd.js`, `world.js`, `people.js`, `riders.js` and `ui.js`, loaded in order by `village/main.js`. Keep the `village` folder next to the HTML; it still opens straight from disk. The Layout Plan builder now reads the booths from `village/js/data.js`. |
 | 2026-11-24 | **Cardinal moved off the road.** Cardinal now stands on the lawn just north of Independence Road (centre x 560, y 911, was y 935 on the road's north half), between the road edge and the hedge west of the Exit, so it no longer blocks the road or the finishers riding in. The Layout Plan PDF and PNG were rebuilt to match (the plan builder also needed two fixes: it now reads the booth data with Windows line endings, and it no longer draws the 21 KM marker removed earlier). |
 | 2026-11-24 | **Wider view and look-around in the walkthroughs.** The eye-level walkthroughs (Morning and After the race) now use a wide lens (75° instead of 42°), easing back to the normal lens in Guided tour, Explore and Top view. While a walkthrough plays you can **drag (mouse or finger) to look around** without stopping it; the walk keeps moving and the view drifts back to the guided direction about 3 s after you let go. Each new step starts facing forward. |
@@ -77,18 +78,20 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 | Tent with back siding | Kit Claiming, Baggage Area | 10 × 30 |
 | Branded tent + 8 × 4 ft photo wall | Specialign, BDO | 10 × 10 |
 | Branded tent + 8 × 4 ft photo wall | DOT | 10 × 20 |
-| Branded tent (shared) + 8 × 4 ft photo wall | Oxecure / Dr. O | 10 × 15 |
-| Open tent | Bikes and Coffee, Neutra K, Wert PH, Fitbar, Cargo Boss, Popcycle, Myriad, ARF, Smoke10, Bike Check Station, BYD Test Drive Registration | 10 × 10 |
+| Branded tent (shared) + 8 × 4 ft photo wall | Dr. O / Oxecure | 10 × 15 |
+| Open tent | Smoke10, Bikes and Coffee, Neutra K, Wert PH, Fitbar, Cargo Boss, Popcycle, Myriad, ARF, Bike Check Station, BYD Test Drive Registration, Advanced Command Post PNP | 10 × 10 |
+| Open tent | BYD Seal 5, BYD Stage Display (TBA) | 10 × 12 |
 | Open tent (shared) | Gatorade / Pepsi | 10 × 10 |
 | Open tent | Tech | 10 × 20 |
 | Booth stall only | Espace Wellness | 5 × 5 |
-| BYD truss tent + arch | BYD Showroom | 32.8 × 49.2 (10 × 15 m) |
+| AC Health / AC Mobility pavilion | AC Health / AC Mobility | 32.8 × 19.7 (10 × 6 m) |
+| BYD truss tent + arch | BYD Showroom | 32.8 × 29.5 (10 × 9 m) |
 | BYD tents | BYD Garage, BYD Test Drive | 5 × 3 m, 16.5 × 3 m |
 | BYD lane | Test Drive Lane | 24.7 × 3 m |
 | Aircon tent (VIP) | Artists & Other Sponsors | 12 × 24 |
 | Aircon tent (VIP) | DOT, BYD | 12 × 12 |
 | Merchants | 10 booths | 10 × 10 each |
-| Photowall | 5 km, 10 km, 21 km | To follow |
+| Photowall / Signage | Event Signage (TBA), 5 km, 10 km, 21 km | To follow |
 | Stage | Main Stage (LED screen) | 20 L × 12 W × 3 H |
 | Stage | Satellite Stage (KM 0) | 12 L × 12 W × 3 H |
 
@@ -106,19 +109,20 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 ### Sponsors
 | Booth | Location |
 |---|---|
-| Smoke10 | Between the BYD tent and Tech |
-| Oxecure | Left half of the shared tent beside the DOT Booth |
-| Dr. O | Right half of the shared tent, with its photo wall and 3D letters to the east |
+| Smoke10 | Northeast corner, above the Bike Rack |
+| Dr. O | Left half of the shared tent beside the DOT Booth |
+| Oxecure | Right half of the shared tent, with the Dr. O photo wall and 3D letters to the east |
 | Neutra K | Northeast queue block |
 | Wert PH | Below Neutra K |
 | BDO | Middle block; photo wall with 3D BDO letters on its east side |
 | Specialign | Beside BDO; photo wall with a 3D S on its east side |
-| Fitbar | East block |
-| Cargo Boss | Between Fitbar and Espace Wellness |
-| Popcycle | South block |
-| Gatorade | Beside Popcycle |
-| Pepsi | Just below Gatorade |
-| Espace Wellness | Below Fitbar |
+| Fitbar | East sponsor column (south block, top) |
+| Cargo Boss | Below Fitbar, north of the cross-aisle |
+| Bikes and Coffee | South-center block, beside Popcycle |
+| Popcycle | South-center block, right of Bikes and Coffee |
+| Gatorade | East sponsor column, south of the cross-aisle (shared tent with Pepsi) |
+| Pepsi | Just below Gatorade (shared tent) |
+| Espace Wellness | Bottom of the east sponsor column, below Gatorade / Pepsi |
 
 ### Tents & Portalets
 | Booth | Location |
@@ -138,7 +142,8 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 ### BYD
 | Booth | Location |
 |---|---|
-| BYD Showroom | Southwest block, 10 × 15 m truss tent; Shark 6, cafe, AC Health and test drive counters, arch at the front |
+| AC Health / AC Mobility | North half of the southwest block (10 × 6 m pavilion), above BYD Showroom |
+| BYD Showroom | South half of the southwest block (10 × 9 m truss tent); Shark 6, cafe, AC Health and test drive counters, arch at the front |
 | BYD Test Drive Registration | Just outside the Entrance; sign up here for the test drive |
 | BYD Garage | Independence Road, north half; test drive registration table |
 | BYD Test Drive | Independence Road, north half; two shallow tents with Shark 6, Seal and Atto 2 |
@@ -155,11 +160,14 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 | Info / Lost & Found | Operations column |
 | Command | Operations column; event command post |
 | EMS | Closest booth to the Entrance; emergency medical services |
+| Advanced Command Post PNP | Outside the southeast fence, north of the Entrance and BYD Test Drive Registration |
 | Bike Check Station | Southeast corner of Standby per Wave |
 | Bike Rack | Along the east fence; finishers rack their bikes here (west side, south half) |
-| Bikes and Coffee | Northeast corner, above the bike rack |
-| Myriad | Beside the stage |
-| ARF | Beside Myriad |
+| Myriad | North of Tech along the west stage column |
+| BYD Seal 5 | Directly south of the Main Stage |
+| BYD Stage Display (TBA) | South of BYD Seal 5, above ARF (label TBA) |
+| ARF | Southwest corner below the stage column |
+| Event Signage (TBA) | North of the DOT Booth, west of the 21 KM photowall (label TBA) |
 | Photowall 21 KM | Top of the queue lanes |
 | Photowall 10 KM | Top of the queue lanes |
 | Photowall 5 KM | Top of the queue lanes |

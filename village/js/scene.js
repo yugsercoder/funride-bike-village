@@ -187,19 +187,19 @@ const FLOW = [
   [[662,285],[688,285],[688,443]],                          // up from the top lane into Standby per Wave
   // the y 587 lane passes through the barrier opening into the gap between the two Registration booths
   [[572,443],[945,443],[945,587],[572,587],[572,443]],      // top lane, middle lane and the west / east sides
-  [[945,443],[985,443]],                                    // to Bikes and Coffee
+  [[945,443],[985,443]],                                    // to Smoke10 / Bike Rack north
   [[688,443],[688,765]],                                    // west-centre aisle
   [[796,443],[796,765]],                                    // east-centre aisle, straight through both sponsor blocks
-  [[572,587],[572,812],[590,830]],                          // west lane down to the merchants
-  [[572,765],[796,765]], [[695,682],[796,682]],             // cross aisles in the south block
-  [[796,742],[858,742],[858,830],[590,830]],                // round to the merchants aisle
+  [[572,587],[572,765]],                                    // west lane south to above Merchants
+  [[572,765],[858,765],[858,830],[645,830]],                // straight lane above Merchants, around east of Merchants and between rows
+  [[688,682],[858,682]],                                    // mid-south cross aisle (below BDO/Specialign and Cargo Boss)
   [[645,830],[645,870],[622,884]],                          // merchants aisle out through the Exit
-  [[945,587],[945,795],[1000,795],[1000,850],[1008,880]]    // east lane from the Entrance
+  [[945,587],[945,880],[1008,880]]                          // east lane straight down from ops column to the Entrance
 ];
 const flowLanes = [];
 FLOW.forEach(pl => { for (let i = 1; i < pl.length; i++) flowLanes.push(dashes(pl[i-1][0], pl[i-1][1], pl[i][0], pl[i][1], .35, .55, .11, .05, flowMat)); });
 // morning walkthrough only: a single lane from the Entrance, up the east side and along the top lane to the Exit to Start (toward KM 0)
-const MORNING_LANE = [[[1008,880],[1000,850],[1000,795],[945,795],[945,443],[688,443],[688,285],[676,268]], [[688,285],[662,285]]];
+const MORNING_LANE = [[[1008,880],[945,880],[945,443],[688,443],[688,285],[676,268]], [[688,285],[662,285]]];
 const morningLane = [];
 MORNING_LANE.forEach(pl => { for (let i = 1; i < pl.length; i++){
   const l = dashes(pl[i-1][0], pl[i-1][1], pl[i][0], pl[i][1], .35, .55, .11, .05, flowMat);

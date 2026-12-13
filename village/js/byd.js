@@ -214,7 +214,7 @@ function bydShowroom(it){
   [-3.1, -1.25, 1.25, 3.1].forEach((x, i) => { g.add(cafeTable(x, zm - 1.55, fy)); g.add(cube(x - .55, zm - 1.45, fy, i % 2 ? 'navy' : 'white')); g.add(cube(x + .55, zm - 1.65, fy, i % 2 ? 'white' : 'navy')); });
   g.add(standee(-tx + .45, zm - .35, fy)); g.add(standee(tx - .45, zm - .35, fy));
   // visitors browsing the floor and sitting area
-  [[-2.2, z0 + 3.0, 0, z0 + 1.9], [1.9, z0 + 3.5, 0, z0 + 1.9], [-.6, z0 + 4.4, 0, z0 + 1.9], [-1.25, zm - .95, -1.25, zm - 1.55], [3.1, zm - .95, 3.1, zm - 1.55], [2.3, zm - 2.4, tx - .45, zm - .35]].forEach(([x, z, lx, lz]) => BRAND_PEOPLE.push({base:it.id, x, z, ry:Math.atan2(lx - x, lz - z)}));
+  [[-2.2, z0 + 2.5, 0, z0 + 1.9], [1.9, z0 + 2.8, 0, z0 + 1.9], [-.6, z0 + 3.1, 0, z0 + 1.9], [-1.25, zm - .95, -1.25, zm - 1.55], [3.1, zm - .95, 3.1, zm - 1.55], [2.3, zm - 2.1, tx - .45, zm - .35]].forEach(([x, z, lx, lz]) => BRAND_PEOPLE.push({base:it.id, x, z, ry:Math.atan2(lx - x, lz - z)}));
   // turf: Shark 6 on display, camping sets, high table + stool
   const shark = vehicle('shark6', '#3f5f8f'); shark.position.set(-.3, 0, (zm + z1) / 2 - .05); shark.rotation.y = Math.PI + .26; g.add(shark);
   g.add(campSet(-tx + .85, zm + .9)); g.add(campSet(tx - .95, zm + .9));
@@ -256,6 +256,60 @@ function bydShowroom(it){
     tb.position.set(x, 0, archZ + .1); tb.rotation.y = i ? .3 : -.3; g.add(tb);
   });
   it.top = top + 1.6;
+  return g;
+}
+
+// AC Health / AC Mobility pavilion (north half of the southwest block, above BYD Showroom)
+function acHealthBooth(it){
+  const g = new THREE.Group(), w = it.w / S, d = it.h / S, hw = w / 2, hd = d / 2, eave = 2.6, valH = .42, fy = .12;
+  const edge = solid('#e8f7f9'), deck = solid('#f4f9fb', {roughness:.85});
+  const plat = new THREE.Mesh(new THREE.BoxGeometry(w - .1, fy, d - .1), [edge, edge, deck, edge, edge, edge]);
+  plat.position.y = fy / 2; g.add(plat);
+  // poles on corners and mid-sides
+  [-1, 0, 1].forEach(sx => [-1, 1].forEach(sz => {
+    if (sx === 0 && sz === 1) return;
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, eave, 8), poleMat);
+    p.position.set(sx * (hw - .12), eave / 2, sz * (hd - .12)); g.add(p);
+  }));
+  const cyan = solid('#5cd6df', {roughness:.7});
+  const topMat = artMat(w, d, (gg, W, H) => {
+    gg.fillStyle = '#5cd6df'; gg.fillRect(0, 0, W, H);
+    gg.fillStyle = '#132060'; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+    gg.font = `700 ${H * .2}px ${FONT}`;
+    gg.fillText('AC HEALTH', W / 2, H * .38);
+    gg.fillText('AC MOBILITY', W / 2, H * .64);
+  });
+  const fascia = artMat(w, valH, (gg, W, H) => {
+    gg.fillStyle = '#5cd6df'; gg.fillRect(0, 0, W, H);
+    gg.fillStyle = '#ffffff'; gg.font = `700 ${H * .58}px ${FONT}`; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+    gg.fillText('AC HEALTH  ·  AC MOBILITY', W / 2, H * .52);
+  });
+  const val = new THREE.Mesh(new THREE.BoxGeometry(w, valH, d), [cyan, cyan, topMat, solid('#e9f5f7'), fascia, fascia]);
+  val.position.y = eave + valH / 2; g.add(val);
+  g.add(triRoof(-hw, hw, -hd, hd, eave + valH, .9, solid('#d6f4f7', {side:THREE.DoubleSide, roughness:.8, transparent:true, opacity:.5, depthWrite:false})));
+  // backdrop + two service counters (AC Health left, AC Mobility right)
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w - .6, 2.3, .08), [cyan, cyan, cyan, cyan, artMat(w - .6, 2.3, (gg, W, H) => {
+    gg.fillStyle = '#ffffff'; gg.fillRect(0, 0, W, H);
+    gg.fillStyle = '#5cd6df'; gg.fillRect(0, 0, W, H * .14); gg.fillRect(0, H * .88, W, H * .12);
+    gg.fillStyle = '#132060'; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+    gg.font = `700 ${H * .2}px ${FONT}`; gg.fillText('AC HEALTH   |   AC MOBILITY', W / 2, H * .46);
+    gg.font = `500 ${H * .08}px ${FONT}`; gg.fillStyle = '#2a6b78'; gg.fillText('AN AYALA COMPANY', W / 2, H * .68);
+  }), solid('#edf5f7')]);
+  back.position.set(0, fy + 1.15, -hd + .25); g.add(back);
+  [-2.2, 2.2].forEach((cx, idx) => {
+    const lbl = idx === 0 ? 'AC HEALTH' : 'AC MOBILITY';
+    const cnt = new THREE.Mesh(new THREE.BoxGeometry(2.6, .95, .7), [FURN.white, FURN.white, FURN.white, FURN.white, artMat(2.6, .95, (gg, W, H) => {
+      gg.fillStyle = '#ffffff'; gg.fillRect(0, 0, W, H);
+      gg.fillStyle = '#28c8d8'; gg.fillRect(0, 0, W, H * .12);
+      gg.fillStyle = '#132060'; gg.font = `700 ${H * .24}px ${FONT}`; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+      gg.fillText(lbl, W / 2, H * .54);
+    }), FURN.white]);
+    cnt.position.set(cx, fy + .475, -hd + 1.45); g.add(cnt);
+    BRAND_PEOPLE.push({base:it.id, x:cx, z:-hd + .75, ry:0});
+    BRAND_PEOPLE.push({base:it.id, x:cx, z:-hd + 2.25, ry:Math.PI});
+  });
+  [-2.6, 0, 2.6].forEach((tx, i) => { g.add(cafeTable(tx, hd - 1.35, fy)); g.add(cube(tx - .55, hd - 1.35, fy, i % 2 ? 'navy' : 'white')); g.add(cube(tx + .55, hd - 1.35, fy, i % 2 ? 'white' : 'navy')); });
+  it.top = eave + valH + 1.0;
   return g;
 }
 

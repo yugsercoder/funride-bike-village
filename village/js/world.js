@@ -43,7 +43,8 @@ function build(it){
     }
     case 'wall': {
       const w = it.w / S, h = 2.6, d = .35;
-      const front = new THREE.MeshStandardMaterial({map:textCanvas(it.label + '\nPHOTOWALL', w, h, {bg:c.bg, fg:'#ffffff', fill:.55})});
+      const wallTxt = it.id === 'pw-sign' ? it.label : it.label + '\nPHOTOWALL';
+      const front = new THREE.MeshStandardMaterial({map:textCanvas(wallTxt, w, h, {bg:c.bg, fg:'#ffffff', fill:.55})});
       const plain = new THREE.MeshStandardMaterial({color:col(c.bg)});
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [plain, plain, plain, plain, front, front]);
       m.position.y = h / 2; g.add(m);
@@ -113,6 +114,7 @@ function build(it){
     }
     case 'barricade': g.add(barricade(it)); break;
     case 'td-lane': g.add(tdLane(it)); break;
+    case 'ac-health': g.add(acHealthBooth(it)); break;
     case 'byd-showroom': g.add(bydShowroom(it)); break;
     case 'byd-garage': g.add(bydLineup(it, 'garage')); break;
     case 'byd-td': g.add(bydLineup(it, 'td')); break;
@@ -215,5 +217,42 @@ const trees = [];
     const cab = new THREE.Mesh(new THREE.BoxGeometry(1.2, .5, 1.3), new THREE.MeshStandardMaterial({color:col('#9fc3dd'), roughness:.2})); cab.position.set(0, .95, -.1); g.add(cab);
     g.traverse(o => { if (o.isMesh) o.castShadow = true; });
     g.position.set(X(x), 0, Z(y)); scene.add(g);
+  });
+}
+
+/* ---------- generator trucks (4) & service truck (1) ---------- */
+{
+  function makeTruck(isGenset){
+    const g = new THREE.Group();
+    const bodyCol = isGenset ? '#181a1f' : '#f2f4f7';
+    const cabCol = isGenset ? '#22252c' : '#e6eaf0';
+    const boxMat = isGenset
+      ? artMat(2.2, 1.4, (gg, W, H) => {
+          gg.fillStyle = '#181a1f'; gg.fillRect(0, 0, W, H);
+          // yellow lightning bolt icon on genset side
+          gg.fillStyle = '#ffd23d'; gg.beginPath();
+          gg.moveTo(W * .54, H * .16); gg.lineTo(W * .38, H * .54); gg.lineTo(W * .5, H * .54);
+          gg.lineTo(W * .44, H * .86); gg.lineTo(W * .64, H * .46); gg.lineTo(W * .52, H * .46);
+          gg.closePath(); gg.fill();
+        })
+      : new THREE.MeshStandardMaterial({color:col(bodyCol), roughness:.5});
+    const plain = new THREE.MeshStandardMaterial({color:col(bodyCol), roughness:.55});
+    const box = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.45, 1.45), [plain, plain, plain, plain, boxMat, boxMat]);
+    box.position.set(-.45, 1.05, 0); g.add(box);
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(.95, 1.15, 1.35), new THREE.MeshStandardMaterial({color:col(cabCol), roughness:.45}));
+    cab.position.set(1.15, .9, 0); g.add(cab);
+    const wind = new THREE.Mesh(new THREE.BoxGeometry(.08, .48, 1.18), new THREE.MeshStandardMaterial({color:col('#233042'), roughness:.2}));
+    wind.position.set(1.62, 1.12, 0); g.add(wind);
+    const tireM = new THREE.MeshStandardMaterial({color:col('#111216'), roughness:.85});
+    [[-1.05, -.68], [-1.05, .68], [1.1, -.68], [1.1, .68]].forEach(([wx, wz]) => {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, .2, 14), tireM);
+      w.rotation.x = Math.PI / 2; w.position.set(wx, .32, wz); g.add(w);
+    });
+    g.traverse(o => { if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
+    return g;
+  }
+  // [x, y, isGenset] matching the updated site map
+  [[381, 437, true], [381, 550, false], [381, 730, true], [450, 235, true], [925, 205, true]].forEach(([x, y, gen]) => {
+    const tr = makeTruck(gen); tr.scale.setScalar(.85); tr.position.set(X(x), 0, Z(y)); scene.add(tr);
   });
 }
