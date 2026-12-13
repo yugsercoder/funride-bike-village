@@ -11,7 +11,7 @@ The village sits on the lawn between **Roxas Boulevard** (north) and **Independe
 1. **Entrance & BYD Test Drive** (Independence Road). Guests walk in through the Entrance at the southeast corner. BYD Test Drive Registration and the Advanced Command Post PNP sit just outside the gate. The BYD Garage and BYD Test Drive sit along Independence Road toward South Drive.
 2. **Operations column.** Right inside the gate, a single column holds the services: EMS, Command, Info / Lost & Found, Kit Claiming, two Registration desks and the Baggage Area. A barricade runs along its west side, with a ~3 m opening between the two Registration desks: that is the Registration entrance, and a red flow lane runs through it.
 3. **Bike Rack.** The long bike rack runs along the east fence. Park here before you explore the booths.
-4. **Smoke10 & Photowall.** Smoke10 sits in the northeast corner above the Bike Rack. Along the top of the queue lanes are the three photowalls (21 KM, 10 KM and 5 KM) plus the event signage north of DOT.
+4. **Smoke10 & Photowall.** Smoke10 sits in the northeast corner above the Bike Rack. Along the top of the queue lanes are the photowalls: w/ Names, 21 KM, 10 KM and 5 KM.
 5. **Sponsor blocks, north.** The red rider-flow lanes split the floor into blocks. The north blocks hold the DOT Booth, Dr. O (left) and Oxecure (right) sharing one tent, plus Neutra K and Wert PH.
 6. **Sponsor blocks, south.** BDO, Specialign, Bikes and Coffee beside Popcycle, and along the east column Fitbar, Cargo Boss, Gatorade / Pepsi and Espace Wellness.
 7. **BYD Showroom (with AC Health / AC Mobility).** The southwest block holds the expanded 10 × 15 m BYD Showroom truss tent, incorporating the BYD Cafe, AC Health / AC Mobility, and Test Drive Registration counters inside.
@@ -91,7 +91,7 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 | Aircon tent (VIP) | Artists & Other Sponsors | 12 × 24 |
 | Aircon tent (VIP) | DOT, BYD | 12 × 12 |
 | Merchants | 10 booths | 10 × 10 each |
-| Photowall / Signage | Event Signage (TBA), 5 km, 10 km, 21 km | To follow |
+| Photowall | w/ Names, 5 km, 10 km, 21 km | To follow |
 | Stage | Main Stage (LED screen) | 20 L × 12 W × 3 H |
 | Stage | Satellite Stage (KM 0) | 12 L × 12 W × 3 H |
 
@@ -166,7 +166,7 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 | BYD Seal 5 | Directly south of the Main Stage |
 | BYD Stage Display (TBA) | South of BYD Seal 5, above ARF (label TBA) |
 | ARF | Southwest corner below the stage column |
-| Event Signage (TBA) | North of the DOT Booth, west of the 21 KM photowall (label TBA) |
+| Photowall (w/ Names) | North of the DOT Booth, west of the 21 KM photowall |
 | Photowall 21 KM | Top of the queue lanes |
 | Photowall 10 KM | Top of the queue lanes |
 | Photowall 5 KM | Top of the queue lanes |

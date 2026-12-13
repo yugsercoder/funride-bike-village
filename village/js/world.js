@@ -43,8 +43,7 @@ function build(it){
     }
     case 'wall': {
       const w = it.w / S, h = 2.6, d = .35;
-      const wallTxt = it.id === 'pw-sign' ? it.label : it.label + '\nPHOTOWALL';
-      const front = new THREE.MeshStandardMaterial({map:textCanvas(wallTxt, w, h, {bg:c.bg, fg:'#ffffff', fill:.55})});
+      const front = new THREE.MeshStandardMaterial({map:textCanvas(it.label + '\nPHOTOWALL', w, h, {bg:c.bg, fg:'#ffffff', fill:.55})});
       const plain = new THREE.MeshStandardMaterial({color:col(c.bg)});
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [plain, plain, plain, plain, front, front]);
       m.position.y = h / 2; g.add(m);
