@@ -411,7 +411,7 @@ function frame(){
       w.position.set(pv.x - dv.z * u.off, Math.abs(Math.sin(t * 7 + u.ph)) * .06, pv.z + dv.x * u.off);
       if (dv.lengthSq() > 1e-6) face(w, Math.atan2(dv.x, dv.z), u.d < .2);
     });
-    // waves: standby -> grid on Roxas -> countdown -> gun start -> U-turn -> Katigbak
+    // waves: standby -> grid on Roxas -> countdown -> gun start -> southbound on Roxas
     let toGrid = 0, onGrid = 0;
     riders.forEach(c => { const s = c.userData.state; if (s === 'ride') toGrid++; else if (s === 'grid') onGrid++; });
     if (gunT >= 0){ gunT -= dt; if (gunT < 0) gunStart(); }
@@ -432,7 +432,7 @@ function frame(){
       if (u.walking) u.pusher.position.y = Math.abs(Math.sin(t * 7 + u.d)) * .05;
       if (u.d >= u.route.len){
         if (u.state === 'ride'){ u.state = 'grid'; c.position.set(X(u.grid[0]), 0, Z(u.grid[1])); c.rotation.y = 0; }
-        else if (u.state === 'race'){ u.state = 'idle'; c.visible = false; }   // cut: wave has reached Katigbak Parkway
+        else if (u.state === 'race'){ u.state = 'idle'; c.visible = false; }   // cut: wave has exited southbound past South Drive
         else { finished++; u.inWave = false; const s = u.park; parkAt(c, s); walkIn(s); }
         return;
       }
@@ -455,7 +455,7 @@ function frame(){
     $('stats').textContent = !waveNo ? 'Wave 1 lining up'
       : moving ? `Wave ${waveNo} taking the ramp to the start`
       : gunT >= 0 ? `Wave ${waveNo} on the grid · gun in ${Math.ceil(gunT)}`
-      : racing ? `Wave ${waveNo} off · U-turn to Katigbak`
+      : racing ? `Wave ${waveNo} off · southbound on Roxas`
       : `Wave ${waveNo + 1} lining up · ${finished} finished`;
   }
 

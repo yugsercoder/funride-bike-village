@@ -15,13 +15,13 @@ The village sits on the lawn between **Roxas Boulevard** (north) and **Independe
 5. **Sponsor blocks, north.** The red rider-flow lanes split the floor into blocks. The north blocks hold the DOT Booth, Dr. O (left) and Oxecure (right) sharing one tent, plus Neutra K and Wert PH.
 6. **Sponsor blocks, south.** BDO, Specialign, Bikes and Coffee beside Popcycle, and along the east column Fitbar, Cargo Boss, Gatorade / Pepsi and Espace Wellness.
 7. **BYD Showroom (with AC Health / AC Mobility).** The southwest block holds the expanded 10 × 15 m BYD Showroom truss tent, incorporating the BYD Cafe, AC Health / AC Mobility, and Test Drive Registration counters inside.
-8. **Merchants.** Two rows of merchant booths near the exit: Sugar High and Swiss Proli & Take Out, plus 8 open merchant slots.
+8. **Merchants.** Two rows of merchant booths near the exit: Krebs Cycle, Sugar High, Take Out, FRPH Merch, A Team, and Hydration in the first row, plus 4 open merchant slots in the second row.
 9. **Stage & Tech.** The stage faces the floor from the west, with Tech and Myriad to its north, and BYD Seal 5, BYD Stage Display (TBA), and ARF lined up to its south.
 10. **Tents along the west fence.** Three tents line the west fence: BYD, DOT, and Artists & Other Sponsors, with generator and service trucks staged behind them. VIP Portalets stand just outside the fence.
 11. **Artists Entrance.** Artists step off Independence Road onto the lawn and go through their own entrance (set back inside, not on the road), and follow a path north to the artists tent.
 12. **Standby per Wave.** Riders gather here by wave after Registration, Kit Claiming, Baggage and the Bike Check Station (southeast corner). When a wave is called, it rides north along Exit to Start, straight up the green Ramp and off its north end onto the KM 0 plaza, then out onto Roxas Boulevard.
 13. **Common Portalets & restricted area.** Two Common Portalets sit side by side at the south edge of the KM 0 plaza. The black circle is a restricted area with no setup.
-14. **Gun start at KM 0** (Roxas Boulevard). Only the south lane of Roxas is closed (cones on the centre line). Each wave lines up two abreast behind the START arch, facing South Drive. On the gun the wave rolls through the arch, U-turns at the cones and rides west in the same lane to Katigbak Parkway. The Satellite Stage is on the plaza, and Rizal Park is across the road.
+14. **Gun start at KM 0** (Roxas Boulevard). Only the southbound lane of Roxas is closed (cones on the centre line). Each wave lines up two abreast behind the START arch, facing South Drive. On the gun the wave rolls straight through the arch and continues southbound along Roxas Boulevard (no U-turn). The Satellite Stage is on the plaza, and Rizal Park is across the road.
 15. **Finish on Independence Road.** Finishers appear on Independence Road and ride east past Cardinal. Past the FINISH arch nobody stops on the road: riders get off and walk their bikes straight in through the Entrance to rack them at the Bike Rack along the east fence, then walk into the Bike Village. Independence Road stays clear except for the BYD Test Drive Lane.
 16. **Quirino Grandstand.** South of Independence Road, with parking on both sides.
 
@@ -33,6 +33,8 @@ Newest first. Add a line here whenever the layout, the 3D sim or the PDF changes
 
 | Date | Change |
 |---|---|
+| 2026-12-13 | **Gun start goes straight southbound (no U-turn).** Removed the Roxas Boulevard U-turn and U-turn cones; waves now roll straight through the START arch and continue southbound along Roxas Boulevard past South Drive. |
+| 2026-12-13 | **Merchants Row 1 updated & Photowall (w/ Names).** Named all 6 first-row merchant booths: **Krebs Cycle**, **Sugar High**, **Take Out**, **FRPH Merch**, **A Team**, and **Hydration** (4 open slots remain in the second row). Renamed the north-of-DOT board to **Photowall (w/ Names)**. Rebuilt 2D layout plan PDF/PNG. |
 | 2026-12-13 | **Walkable aisles & expanded BYD Showroom.** Widened the main walkways between booths — especially the corridor between the **BYD Showroom** and **BDO** (now > 3 m clear, with BYD truss flags aligned along the truss so nothing overhangs the walkway, and BDO/Specialign feather banners and photo walls well clear of the red lanes). Expanded **BYD Showroom** back to **10 × 15 m** (32.8 × 49.2 ft) incorporating the **AC Health / AC Mobility** counter inside. Shifted the west lane to `x 556`, west-center lane to `x 682`, east-center lane to `x 816`, ops barrier to `x 884`, ops column to `x 906`, and east lane to `x 955`. Rebuilt 2D layout plan PDF/PNG to match. |
 | 2026-12-13 | **Updated village layout matched to revised satellite site map.** **Dr. O** (left) and **Oxecure** (right) swapped in their shared 15 × 10 ft tent. **Smoke10** moved to the northeast corner above the Bike Rack; **Bikes and Coffee** moved to the south-center block beside **Popcycle**; **Gatorade / Pepsi** moved to the southeast sponsor column below Cargo Boss and above Espace Wellness. West stage column updated: **Myriad** moved north of Tech; **BYD Seal 5**, a second display booth (**BYD Stage Display TBA**) and **ARF** lined up upright south of the Main Stage. Added **Advanced Command Post PNP** outside the southeast fence, **Event Signage (TBA)** north of DOT Booth, angled **Satellite Stage** (28° CCW) on KM 0 plaza, and 5 staged trucks (4 generator trucks + 1 white service truck). Red flow lanes, walkthroughs (Morning and After the race), 2D Layout Plan PDF/PNG, and docs updated to match. |
 | 2026-11-24 | **3D file split into smaller files (no layout change).** `FunRide Bike Village.html` is now just the page markup (about 90 lines, was 2,600 lines / 500 KB). The styles are in `village/style.css`, the sponsor logos in `village/logos.js`, and the code in `village/js/`: `data.js` (booth list, legend, tour stops — edit booths here), `scene.js`, `booths.js`, `brands.js`, `byd.js`, `world.js`, `people.js`, `riders.js` and `ui.js`, loaded in order by `village/main.js`. Keep the `village` folder next to the HTML; it still opens straight from disk. The Layout Plan builder now reads the booths from `village/js/data.js`. |
@@ -174,10 +176,13 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 ### Merchants
 | Booth | Location |
 |---|---|
-| Sugar High | First row |
-| Swiss Proli & Take Out | First row |
-| Open slots 1–4 | First row |
-| Open slots 5–8 | Second row |
+| Krebs Cycle | First row (slot 1) |
+| Sugar High | First row (slot 2) |
+| Take Out | First row (slot 3) |
+| FRPH Merch | First row (slot 4) |
+| A Team | First row (slot 5) |
+| Hydration | First row (slot 6) |
+| Open slots 1–4 | Second row |
 
 ### Standby & Ramp
 | Booth | Location |
@@ -189,7 +194,7 @@ Booths in the 3D model and in `FunRide Bike Village - Layout Plan.pdf` are drawn
 ### Start & Finish
 | Marker | Location |
 |---|---|
-| Start | Gun start at KM 0 on Roxas Boulevard; grid in the closed south lane facing South Drive, U-turn west to Katigbak Parkway |
+| Start | Gun start at KM 0 on Roxas Boulevard; grid in the closed southbound lane facing South Drive, continuing straight southbound (no U-turn) |
 | Finish | Independence Road |
 | Barricade (Finish / BYD) | Across the road between the finish bike parking and the BYD area, then along the south edge of the test drive lane |
 

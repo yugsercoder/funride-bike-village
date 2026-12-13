@@ -2,7 +2,7 @@
 // Loaded in order by main.js once fonts and logos are ready; top-level names are shared across files.
 "use strict";
 
-/* ---------- riders: waves leave standby, take the ramp, line up on Roxas, gun start, U-turn to Katigbak ---------- */
+/* ---------- riders: waves leave standby, take the ramp, line up on Roxas, gun start southbound ---------- */
 function makeCyclist(){
   const g = new THREE.Group();
   const tire = new THREE.MeshStandardMaterial({color:col('#111218'), roughness:.6});
@@ -42,17 +42,15 @@ const SLAB_Y = .26;
 function rideRoute(slot, g){
   return mkPath([slot, [665, slot[1]], [676, 266], [676, 258], [676, 120], [676, 106], [684, 93], [g[0] - 24, g[1]], g]);
 }
-// gun start: roll east through START, U-turn at the cones, back west in the same lane, then onto Katigbak Parkway
-const UTURN_X = 978;
+// gun start: roll straight through START and continue southbound along Roxas Boulevard past South Drive (no U-turn)
+const SOUTHBOUND_CUT = 1290;
 function raceRoute(g){
-  return mkPath([g, [UTURN_X - 26, g[1]], [UTURN_X - 6, 88], [UTURN_X, 80], [UTURN_X - 6, 73], [UTURN_X - 26, 72], [190, 72], [160, 78], [128, 98], [118, 118]]);
+  return mkPath([g, [SOUTHBOUND_CUT, g[1]]]);
 }
-const KATIGBAK_CUT = 118; // riders leave the sim once they are on Katigbak Parkway
-// cones: closed-lane line on the centre of Roxas, U-turn cones, lane closed east of the U-turn
+// cones: closed-lane divider along the centre line of Roxas Boulevard (no U-turn cones)
 {
   const pts = [];
-  for (let x = 175; x <= UTURN_X + 4; x += 40) pts.push([x, 67]);
-  pts.push([UTURN_X + 12, 72], [UTURN_X + 12, 80], [UTURN_X + 12, 88], [UTURN_X + 12, 96], [UTURN_X - 12, 80], [UTURN_X - 30, 80]);
+  for (let x = 650; x <= 1285; x += 40) pts.push([x, 67]);
   const coneM = new THREE.MeshStandardMaterial({color:col('#f26a1b'), roughness:.6});
   const im = new THREE.InstancedMesh(new THREE.ConeGeometry(.16, .5, 10), coneM, pts.length), o = new THREE.Object3D();
   pts.forEach(([x, y], i) => { o.position.set(X(x), .27, Z(y)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
@@ -187,7 +185,7 @@ const MORNING = [
    enter(){ if (anyRider('wait') && !anyRider('ride', 'grid')) releaseWave(); }},
   {t:'Step 7 · KM 0 plaza', d:'Across the KM 0 plaza, past the Satellite Stage. The wave is lining up two abreast in the closed south lane of Roxas Boulevard, behind the START arch.',
    pts:[[676,118],[705,140],[800,150]], look:[862,121], gun:1},
-  {t:'Step 8 · Gun start', d:'Stand behind the grid on Roxas Boulevard. When everyone is lined up the starter fires the gun and the wave rolls through the START arch, U-turns at the cones and heads west to Katigbak Parkway. Press Gun start to fire it now.',
+  {t:'Step 8 · Gun start', d:'Stand behind the grid on Roxas Boulevard. When everyone is lined up the starter fires the gun and the wave rolls straight through the START arch and heads southbound along Roxas Boulevard past South Drive. Press Gun start to fire it now.',
    pts:[[800,150],[765,128],[724,110]], look:[900,84], gun:1, pause:3,
    arrive(){ if (!anyRider('ride', 'grid')){ if (!anyRider('wait')) fillStandby(); releaseWave(); } gunCue = true; },
    hold(){ return !(gunAge > 8); }}
