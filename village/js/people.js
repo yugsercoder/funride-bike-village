@@ -23,7 +23,7 @@ const IN = [[1075,915],[1022,890],[1008,880],[955,880],[955,443]];   // Entrance
 const ROUTE_PTS = [
   IN.concat([[682,443],[682,285],[640,285]]),
   IN.concat([[816,443],[816,682],[682,682],[682,765],[556,765],[556,587],[682,587],[682,443],[682,285],[620,285]]),
-  IN.concat([[816,443],[816,765],[868,765],[868,830],[645,830],[645,870],[622,884],[608,905],[600,965]])
+  IN.concat([[816,443],[816,765],[868,765],[868,830],[645,830],[645,870],[622,884]])
 ];
 const ROUTES = ROUTE_PTS.map(mkPath);
 const PERSON_MAT = {hair:new THREE.MeshStandardMaterial({color:col('#1d1712'), roughness:.9}), eye:new THREE.MeshBasicMaterial({color:col('#111111')}), shoe:new THREE.MeshStandardMaterial({color:col('#15161c')})};

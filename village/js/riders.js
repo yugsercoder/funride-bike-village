@@ -152,8 +152,8 @@ function sendFinisher(x0, delay){
   return c;
 }
 // people on foot: finishers leave their bike at the rack and walk the village (route A east blocks, route B west blocks), out by the Exit
-const TAIL_A = [[816,443],[816,765],[868,765],[868,830],[645,830],[645,870],[622,884],[608,905],[600,965]];
-const TAIL_B = [[682,443],[682,587],[556,587],[556,765],[868,765],[868,830],[645,830],[645,870],[622,884],[608,905],[600,965]];
+const TAIL_A = [[816,443],[816,765],[868,765],[868,830],[645,830],[645,870],[622,884]];
+const TAIL_B = [[682,443],[682,587],[556,587],[556,765],[868,765],[868,830],[645,830],[645,870],[622,884]];
 const finWalkers = [];
 for (let i = 0; i < 14; i++){ const p = makePerson(); p.visible = false; p.userData.busy = false; scene.add(p); finWalkers.push(p); }
 function walkIn(slot){
