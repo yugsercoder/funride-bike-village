@@ -92,17 +92,17 @@ function base(detail) {
     .forEach(p => s.push(`<polyline points="${pts(p)}" fill="none" stroke="#4f9a3a" stroke-width="7" stroke-linecap="round"/>`));
   // barrier beside the ops column, with an opening where the red lane passes between the Registration booths
   [[455, 575], [605, 865]].forEach(([y1, y2]) =>
-    s.push(`<line x1="868" y1="${y1}" x2="868" y2="${y2}" stroke="#1b1e4a" stroke-width="1.4" stroke-dasharray="2 8" stroke-linecap="round"/>`));
+    s.push(`<line x1="884" y1="${y1}" x2="884" y2="${y2}" stroke="#1b1e4a" stroke-width="1.4" stroke-dasharray="2 8" stroke-linecap="round"/>`));
   // rider-flow lanes
   const FLOW = [
     // the y 587 lane passes through the barrier opening into the gap between the two Registration booths
-    [[662,285],[688,285],[688,443]],
-    [[572,443],[945,443],[945,587],[572,587],[572,443]],
-    [[945,443],[985,443]],
-    [[688,443],[688,765]], [[796,443],[796,765]],
-    [[572,587],[572,765],[858,765],[858,830],[645,830],[645,870],[622,884]],
-    [[688,682],[858,682]],
-    [[945,587],[945,880],[1008,880]]
+    [[662,285],[682,285],[682,443]],
+    [[556,443],[955,443],[955,587],[556,587],[556,443]],
+    [[955,443],[988,443]],
+    [[682,443],[682,765]], [[816,443],[816,765]],
+    [[556,587],[556,765],[868,765],[868,830],[645,830],[645,870],[622,884]],
+    [[682,682],[868,682]],
+    [[955,587],[955,880],[1008,880]]
   ];
   FLOW.forEach(p => s.push(`<polyline points="${pts(p)}" fill="none" stroke="#d3202f" stroke-width="1.8" stroke-dasharray="4.5 4.5"/>`));
   // artists path
@@ -144,7 +144,7 @@ function features(detail) {
   box(BY['bike-rack'], '#c9ccd6', '#4a4e60', '#16183f', ['BIKE RACK'], { vert: true, max: 14 });
   ['pw-sign', 'pw-21', 'pw-10', 'pw-5'].forEach(id => box(BY[id], '#ffffff', '#23219c', '#23219c', [BY[id].label, 'SIZE TBA'], { dash: '3 2', sub: 1, sw: 1 }));
   // generator trucks (4) & white service truck (1)
-  [[381, 437, true], [381, 550, false], [381, 730, true], [450, 235, true], [925, 205, true]].forEach(([tx, ty, gen]) => {
+  [[379, 437, true], [379, 550, false], [379, 730, true], [450, 235, true], [925, 205, true]].forEach(([tx, ty, gen]) => {
     const fill = gen ? '#181a1f' : '#ffffff', stroke = '#16183f';
     s.push(`<g transform="translate(${tx} ${ty})"><rect x="-15" y="-8" width="20" height="16" rx="1.5" fill="${fill}" stroke="${stroke}" stroke-width=".9"/><rect x="5" y="-6.5" width="9" height="13" rx="1.5" fill="${gen ? '#2b2f3a' : '#eef1f6'}" stroke="${stroke}" stroke-width=".9"/>${gen ? '<path d="M-3,-5 L-8,1 L-4,1 L-6,5 L0,-1 L-4,-1 Z" fill="#ffd23d"/>' : ''}</g>`);
   });
@@ -238,8 +238,8 @@ function booths(detail, names) {
       else s.push(`<text x="${x2 + 3}" y="${(y1 + y2) / 2}" text-anchor="start" dominant-baseline="central" font-family="${FONT}" font-weight="700" font-size="4.6" fill="#16183f"><tspan x="${x2 + 3}" dy="-3">SHARED</tspan><tspan x="${x2 + 3}" dy="5.6">10 × 10 FT</tspan></text>`);
     });
     // dimension lines on the big booths and stage
-    // AC Health / AC Mobility (10 x 6 m) & BYD Showroom (10 x 9 m)
-    [['ac-health', '10 M', '6 M'], ['byd-showroom', '10 M', '9 M']].forEach(([id, mw, mh]) => {
+    // BYD Showroom (10 x 15 m, incorporating AC Health / AC Mobility)
+    [['byd-showroom', '10 M', '15 M']].forEach(([id, mw, mh]) => {
       const b = BY[id], bx1 = b.x - b.w / 2, bx2 = b.x + b.w / 2, by1 = b.y - b.h / 2, by2 = b.y + b.h / 2;
       s.push(dim(bx1, by1 - 5, bx2, by1 - 5, mw));
       s.push(dimV(bx1 - 5, by1, bx1 - 5, by2, mh));
@@ -391,7 +391,7 @@ tfoot td{background:#16187a;color:#fff;font-weight:700}
         <li><b>Finish</b> on Independence Road, beside BYD Garage and BYD Test Drive.</li>
         <li><b>BYD Test Drive</b> stays on Independence Road and stops at the South Drive corner.</li>
         <li><b>DOT</b>, <b>Dr. O / Oxecure</b>, <b>BDO</b> and <b>Specialign</b> are branded tents with an 8 × 4 ft photo wall and 3D letters on their east side.</li>
-        <li><b>Southwest block</b>: split into <b>AC Health / AC Mobility</b> (10 × 6 m) above the <b>BYD Showroom</b> truss tent (10 × 9 m, arch included).</li>
+        <li><b>BYD Showroom</b>: expanded 10 × 15 m (32.8 × 49.2 ft) truss tent with arch, incorporating <b>AC Health / AC Mobility</b> inside.</li>
         <li><b>West stage row</b>: Myriad and Tech north of Stage; BYD Seal 5, BYD Display (TBA) and ARF south of Stage.</li>
         <li><b>Sponsors &amp; Ops</b>: Smoke10 above Bike Rack; Bikes &amp; Coffee beside Popcycle; Gatorade / Pepsi above Espace Wellness; Advanced Command Post PNP outside the southeast fence.</li>
         <li><b>BYD</b>: Garage + Test Drive tents on the north half of Independence Road; the south half is the test drive lane out to South Drive.</li>

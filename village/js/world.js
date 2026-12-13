@@ -114,7 +114,6 @@ function build(it){
     }
     case 'barricade': g.add(barricade(it)); break;
     case 'td-lane': g.add(tdLane(it)); break;
-    case 'ac-health': g.add(acHealthBooth(it)); break;
     case 'byd-showroom': g.add(bydShowroom(it)); break;
     case 'byd-garage': g.add(bydLineup(it, 'garage')); break;
     case 'byd-td': g.add(bydLineup(it, 'td')); break;
@@ -252,7 +251,7 @@ const trees = [];
     return g;
   }
   // [x, y, isGenset] matching the updated site map
-  [[381, 437, true], [381, 550, false], [381, 730, true], [450, 235, true], [925, 205, true]].forEach(([x, y, gen]) => {
+  [[379, 437, true], [379, 550, false], [379, 730, true], [450, 235, true], [925, 205, true]].forEach(([x, y, gen]) => {
     const tr = makeTruck(gen); tr.scale.setScalar(.85); tr.position.set(X(x), 0, Z(y)); scene.add(tr);
   });
 }

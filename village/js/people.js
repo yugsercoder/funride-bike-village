@@ -19,11 +19,11 @@ function mkPath(pts){
 /* ---------- people walking the rider-flow lanes ---------- */
 const shirt = ['#c8202f','#16187a','#ffc928','#1fae4a','#ff7a1d','#3db2f0','#ffffff','#7c3aed','#0f766e'];
 const skin = ['#8d5a3b','#c68b5e','#e0b08a','#6b4429'];
-const IN = [[1075,915],[1022,890],[1008,880],[945,880],[945,443]];   // Entrance, up the east lane
+const IN = [[1075,915],[1022,890],[1008,880],[955,880],[955,443]];   // Entrance, up the east lane
 const ROUTE_PTS = [
-  IN.concat([[688,443],[688,285],[640,285]]),
-  IN.concat([[796,443],[796,682],[688,682],[688,765],[572,765],[572,587],[688,587],[688,443],[688,285],[620,285]]),
-  IN.concat([[796,443],[796,765],[858,765],[858,830],[645,830],[645,870],[622,884],[608,905],[600,965]])
+  IN.concat([[682,443],[682,285],[640,285]]),
+  IN.concat([[816,443],[816,682],[682,682],[682,765],[556,765],[556,587],[682,587],[682,443],[682,285],[620,285]]),
+  IN.concat([[816,443],[816,765],[868,765],[868,830],[645,830],[645,870],[622,884],[608,905],[600,965]])
 ];
 const ROUTES = ROUTE_PTS.map(mkPath);
 const PERSON_MAT = {hair:new THREE.MeshStandardMaterial({color:col('#1d1712'), roughness:.9}), eye:new THREE.MeshBasicMaterial({color:col('#111111')}), shoe:new THREE.MeshStandardMaterial({color:col('#15161c')})};

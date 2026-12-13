@@ -135,7 +135,7 @@ flatLabel('KM 0', 612, 120, 46, 14);
 flatLabel('KATIGBAK PARKWAY', 133, 440, 24, 180, {vert:true});
 flatLabel('SOUTH DRIVE', 1249, 440, 22, 140, {vert:true});
 flatLabel('INDEPENDENCE ROAD', 180, 958, 146, 22);
-flatLabel('PHOTOWALL', 757, 426, 90, 14, {bg:null, pill:false, fg:'#16183f'});
+flatLabel('PHOTOWALL', 795, 426, 90, 14, {bg:null, pill:false, fg:'#16183f'});
 flatLabel('MERCHANTS', 775, 818, 80, 11, {bg:null, pill:false, fg:'#16183f'});
 flatLabel('PARKING', 192, 1040, 90, 16, {bg:null, pill:false, fg:'#5b5f75'});
 flatLabel('PARKING', 1219, 1040, 90, 16, {bg:null, pill:false, fg:'#5b5f75'});
@@ -178,28 +178,28 @@ const BARRIER_GAP = [575, 599];
   const ys = []; for (let y = 455; y <= 865; y += 10) if (y <= BARRIER_GAP[0] || y >= BARRIER_GAP[1]) ys.push(y);
   const geo = new THREE.CylinderGeometry(.07, .07, .8, 6);
   const im = new THREE.InstancedMesh(geo, fenceMat, ys.length), o = new THREE.Object3D();
-  ys.forEach((y, i) => { o.position.set(X(868), .4, Z(y)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+  ys.forEach((y, i) => { o.position.set(X(884), .4, Z(y)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
   im.castShadow = true; scene.add(im);
 }
 // rider flow (red dotted queue lanes)
 const flowMat = new THREE.MeshBasicMaterial({color:col('#d3202f'), transparent:true, opacity:.7});
 const FLOW = [
-  [[662,285],[688,285],[688,443]],                          // up from the top lane into Standby per Wave
+  [[662,285],[682,285],[682,443]],                          // up from the top lane into Standby per Wave
   // the y 587 lane passes through the barrier opening into the gap between the two Registration booths
-  [[572,443],[945,443],[945,587],[572,587],[572,443]],      // top lane, middle lane and the west / east sides
-  [[945,443],[985,443]],                                    // to Smoke10 / Bike Rack north
-  [[688,443],[688,765]],                                    // west-centre aisle
-  [[796,443],[796,765]],                                    // east-centre aisle, straight through both sponsor blocks
-  [[572,587],[572,765]],                                    // west lane south to above Merchants
-  [[572,765],[858,765],[858,830],[645,830]],                // straight lane above Merchants, around east of Merchants and between rows
-  [[688,682],[858,682]],                                    // mid-south cross aisle (below BDO/Specialign and Cargo Boss)
+  [[556,443],[955,443],[955,587],[556,587],[556,443]],      // top lane, middle lane and the west / east sides
+  [[955,443],[988,443]],                                    // to Smoke10 / Bike Rack north
+  [[682,443],[682,765]],                                    // west-centre aisle (wide walkable corridor between BYD & BDO)
+  [[816,443],[816,765]],                                    // east-centre aisle, straight through both sponsor blocks
+  [[556,587],[556,765]],                                    // west lane south to above Merchants
+  [[556,765],[868,765],[868,830],[645,830]],                // straight lane above Merchants, around east of Merchants and between rows
+  [[682,682],[868,682]],                                    // mid-south cross aisle (below BDO/Specialign and Cargo Boss)
   [[645,830],[645,870],[622,884]],                          // merchants aisle out through the Exit
-  [[945,587],[945,880],[1008,880]]                          // east lane straight down from ops column to the Entrance
+  [[955,587],[955,880],[1008,880]]                          // east lane straight down from ops column to the Entrance
 ];
 const flowLanes = [];
 FLOW.forEach(pl => { for (let i = 1; i < pl.length; i++) flowLanes.push(dashes(pl[i-1][0], pl[i-1][1], pl[i][0], pl[i][1], .35, .55, .11, .05, flowMat)); });
 // morning walkthrough only: a single lane from the Entrance, up the east side and along the top lane to the Exit to Start (toward KM 0)
-const MORNING_LANE = [[[1008,880],[945,880],[945,443],[688,443],[688,285],[676,268]], [[688,285],[662,285]]];
+const MORNING_LANE = [[[1008,880],[955,880],[955,443],[682,443],[682,285],[676,268]], [[682,285],[662,285]]];
 const morningLane = [];
 MORNING_LANE.forEach(pl => { for (let i = 1; i < pl.length; i++){
   const l = dashes(pl[i-1][0], pl[i-1][1], pl[i][0], pl[i][1], .35, .55, .11, .05, flowMat);
